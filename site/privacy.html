@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Privacy - ClearWrite</title>
+    <meta
+      name="description"
+      content="How ClearWrite handles text and settings locally in your browser."
+    />
+    <link rel="icon" type="image/png" href="favicon.png" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <header class="site-header">
+      <div class="container header-inner">
+        <a class="wordmark" href="./">ClearWrite</a>
+        <nav class="nav-links" aria-label="Primary">
+          <a href="./">Home</a>
+          <a href="https://github.com/meistro2k/clearwrite">GitHub</a>
+        </nav>
+      </div>
+    </header>
+
+    <main class="container">
+      <article class="prose">
+        <h1>Privacy</h1>
+        <p>Last updated: December 20, 2026</p>
+
+        <h2>Local grammar checking</h2>
+        <p>
+          Spelling and grammar checks run inside your browser using Harper WebAssembly. Text you type is not sent to any ClearWrite server, because there is no backend server.
+        </p>
+
+        <h2>No tracking</h2>
+        <p>
+          ClearWrite does not collect analytics, usage metrics, browsing history, or crash reports.
+        </p>
+
+        <h2>Saved settings</h2>
+        <p>
+          Your dialect preference, disabled site list, personal dictionary words, dismissed items, and optional API key are saved in Chrome's local extension storage (<code>chrome.storage.local</code>) on your computer.
+        </p>
+
+        <h2>Optional API keys</h2>
+        <p>
+          If you add an API key in Settings for OpenAI, Gemini, Anthropic, or a custom endpoint like Ollama, ClearWrite only calls that endpoint when you click an AI rewrite option. Those requests go straight from your browser to the provider you configured.
+        </p>
+
+        <h2>Excluded fields</h2>
+        <p>
+          Password inputs, credit card and one-time-code fields, email/search/number inputs, readonly controls, and code editors (Monaco, CodeMirror, Ace) are skipped automatically.
+        </p>
+
+        <h2>Source code</h2>
+        <p>
+          The full source code is available under the MIT License on
+          <a href="https://github.com/meistro2k/clearwrite">GitHub</a>.
+        </p>
+      </article>
+    </main>
+
+    <footer class="site-footer">
+      <div class="container footer-inner">
+        <span>ClearWrite · MIT License</span>
+        <div class="footer-links">
+          <a href="./">Back to home</a>
+          <a href="https://github.com/meistro2k/clearwrite">GitHub</a>
+        </div>
+      </div>
+    </footer>
+  </body>
+</html>

@@ -1,0 +1,53 @@
+{
+  "name": "clearwrite",
+  "version": "1.0.0",
+  "description": "Fast, minimal, privacy-first Chrome extension for local grammar & spelling checks powered by Harper WASM, with optional BYOK AI rewrites.",
+  "license": "MIT",
+  "homepage": "https://meistro2k.github.io/clearwrite/",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/meistro2k/clearwrite.git"
+  },
+  "bugs": {
+    "url": "https://github.com/meistro2k/clearwrite/issues"
+  },
+  "keywords": [
+    "chrome-extension",
+    "grammar-checker",
+    "harper",
+    "wasm",
+    "privacy",
+    "manifest-v3",
+    "writing-assistant",
+    "byok"
+  ],
+  "type": "module",
+  "scripts": {
+    "postinstall": "node scripts/sync-wasm.mjs",
+    "predev": "node scripts/sync-wasm.mjs",
+    "dev": "vite",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "verify:version": "node scripts/sync-version.mjs --check",
+    "version": "node scripts/sync-version.mjs --write && git add public/manifest.json",
+    "build": "npm run verify:version && tsc --noEmit && node scripts/build-extension.mjs",
+    "package": "npm run build && node scripts/package-release.mjs"
+  },
+  "dependencies": {
+    "harper.js": "^3.2.0",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1"
+  },
+  "devDependencies": {
+    "@testing-library/react": "^16.3.3",
+    "@types/chrome": "^0.3.10",
+    "@types/react": "^19.3.4",
+    "@types/react-dom": "^19.3.0",
+    "@vitejs/plugin-react": "^6.3.1",
+    "jsdom": "^31.3.0",
+    "typescript": "^7.1.2",
+    "vite": "^8.4.4",
+    "vitest": "^5.1.2"
+  }
+}
