@@ -1,0 +1,176 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="icon" type="image/png" href="/icons/icon48.png" />
+    <title>ClearWrite — Interactive Extension Playground</title>
+    <style>
+      :root {
+        font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif;
+        color: #0F172A;
+        background: #F1F5F9;
+      }
+      * { box-sizing: border-box; }
+      body { margin: 0; padding: 32px 20px 80px; }
+      .wrap { max-width: 960px; margin: 0 auto; }
+      .topbar {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 16px;
+        background: #FFFFFF;
+        border: 1px solid #E2E8F0;
+        border-radius: 14px;
+        padding: 16px 20px;
+        margin-bottom: 20px;
+      }
+      .brand { display: flex; align-items: center; gap: 12px; }
+      .mark {
+        width: 38px;
+        height: 38px;
+        border-radius: 10px;
+        background: linear-gradient(135deg, #0F9D7A, #0B6E5C);
+        color: #fff;
+        font-weight: 800;
+        font-size: 20px;
+        display: grid;
+        place-items: center;
+      }
+      h1 { margin: 0; font-size: 19px; letter-spacing: -0.02em; }
+      .sub { margin: 2px 0 0; font-size: 13px; color: #475569; }
+      .status-bar { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+      .pill {
+        font-size: 12px;
+        font-weight: 650;
+        padding: 5px 10px;
+        border-radius: 999px;
+        border: 1px solid #E2E8F0;
+        background: #F8FAFC;
+      }
+      .pill.red { background: #FFF1F2; border-color: #FECDD3; color: #BE123C; }
+      .pill.blue { background: #EFF6FF; border-color: #BFDBFE; color: #1D4ED8; }
+      .pill.purple { background: #F5F3FF; border-color: #DDD6FE; color: #6D28D9; }
+      .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; }
+      @media (max-width: 780px) { .grid { grid-template-columns: 1fr; } }
+      .card {
+        background: #FFFFFF;
+        border: 1px solid #E2E8F0;
+        border-radius: 14px;
+        padding: 18px;
+        box-shadow: 0 2px 6px rgba(15, 23, 42, 0.04);
+      }
+      .card.full { grid-column: 1 / -1; }
+      .card h2 { margin: 0 0 4px; font-size: 15px; }
+      .card p.hint { margin: 0 0 12px; font-size: 12.5px; color: #64748B; }
+      textarea, input[type="text"], input[type="password"] {
+        width: 100%;
+        padding: 12px 14px;
+        border: 1px solid #CBD5E1;
+        border-radius: 10px;
+        font-family: inherit;
+        font-size: 14.5px;
+        line-height: 1.65;
+        color: #0F172A;
+        background: #FFFFFF;
+      }
+      textarea:focus, input:focus, .rich-editor:focus {
+        outline: none;
+        border-color: #0F9D7A;
+        box-shadow: 0 0 0 3px rgba(15, 157, 122, 0.14);
+      }
+      .rich-editor {
+        min-height: 165px;
+        padding: 12px 14px;
+        border: 1px solid #CBD5E1;
+        border-radius: 10px;
+        font-size: 14.5px;
+        line-height: 1.7;
+        background: #FFFFFF;
+        overflow-y: auto;
+        max-height: 220px;
+      }
+      .rich-editor p { margin: 0 0 10px; }
+      .rich-editor p:last-child { margin-bottom: 0; }
+      .monaco-editor {
+        background: #0F172A;
+        border-radius: 10px;
+        padding: 10px;
+      }
+      .monaco-editor textarea {
+        background: #0F172A;
+        color: #E2E8F0;
+        border-color: #334155;
+        font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+        font-size: 13px;
+      }
+      .safe-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+      .safe-label { display: block; font-size: 12px; font-weight: 600; color: #475569; margin-bottom: 4px; }
+    </style>
+  </head>
+  <body>
+    <div class="wrap">
+      <div class="topbar">
+        <div class="brand">
+          <div class="mark">✓</div>
+          <div>
+            <h1>ClearWrite Interactive Playground</h1>
+            <p class="sub">Click into any editor and hover underlined words to accept fixes, dismiss, or add to dictionary.</p>
+          </div>
+        </div>
+        <div class="status-bar" id="cw-status">
+          <span class="pill" id="cw-engine-state">Loading Harper WASM…</span>
+          <span class="pill red" id="cw-count-red">0 Correctness</span>
+          <span class="pill blue" id="cw-count-blue">0 Clarity</span>
+          <span class="pill purple" id="cw-count-purple">0 Style</span>
+        </div>
+      </div>
+
+      <div class="grid">
+        <div class="card">
+          <h2>1. GitHub PR Comment (&lt;textarea&gt;)</h2>
+          <p class="hint">Mirror-div measurement + native spellcheck suppression + scrollable clipping.</p>
+          <textarea id="demo-textarea" rows="6">I has an mispelled word in this pull request description. Also, we should probably try to avoid very very redundant phrasing so that the code review goes smoothly and fast.</textarea>
+        </div>
+
+        <div class="card">
+          <h2>2. Gmail-style Rich Compose (contenteditable)</h2>
+          <p class="hint">DOM Range measurement across paragraphs without mutating host editor HTML.</p>
+          <div id="demo-rich" class="rich-editor" contenteditable="true">
+            <p>Hi team, thanks for you're quick turnaround on the launch checklist!</p>
+            <p>This sentance has an typo, and we recieved feedback from customers about teh onboarding flow.</p>
+          </div>
+        </div>
+
+        <div class="card full">
+          <h2>3. Single-Line Input (&lt;input type=&quot;text&quot;&gt;)</h2>
+          <p class="hint">Standard single-line text input with horizontal alignment.</p>
+          <input id="demo-input" type="text" value="Quarterly reveiw meeting notes for the enginering team" />
+        </div>
+
+        <div class="card full">
+          <h2>4. Privacy &amp; Code-Editor Safety Exclusions (Should NEVER underline)</h2>
+          <p class="hint">Passwords, credit-card fields, and code editors (.monaco-editor) are skipped automatically.</p>
+          <div class="safe-grid">
+            <div>
+              <label class="safe-label" for="safe-pwd">Password field (type=&quot;password&quot;)</label>
+              <input id="safe-pwd" type="password" value="mispelledpassword123" />
+            </div>
+            <div>
+              <label class="safe-label" for="safe-cc">Credit card (autocomplete=&quot;cc-number&quot;)</label>
+              <input id="safe-cc" type="text" autocomplete="cc-number" value="mispelled card text" />
+            </div>
+            <div style="grid-column: 1 / -1;">
+              <label class="safe-label" for="safe-code">Monaco Code Editor (.monaco-editor)</label>
+              <div class="monaco-editor">
+                <textarea id="safe-code" rows="2">const mispelledVar = "this sentance inside a code editor must be ignored";</textarea>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <script type="module" src="/playground/main.ts"></script>
+  </body>
+</html>

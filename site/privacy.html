@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Privacy Policy — ClearWrite</title>
+    <meta
+      name="description"
+      content="ClearWrite Privacy Policy: 100% local grammar checking via Harper WebAssembly, zero telemetry, and optional user-supplied BYOK AI endpoints."
+    />
+    <link rel="icon" type="image/png" href="favicon.png" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Newsreader:ital,opsz,wght@0,6..72,400..600;1,6..72,400..500&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <header class="site-header">
+      <div class="container header-inner">
+        <a class="wordmark" href="./">
+          <img class="wordmark-icon" src="favicon.png" alt="" width="24" height="24" />
+          <span>ClearWrite</span>
+        </a>
+        <nav class="nav-links" aria-label="Primary">
+          <a href="./">Overview</a>
+          <a href="https://github.com/meistro2k/clearwrite">GitHub</a>
+        </nav>
+      </div>
+    </header>
+
+    <main class="container">
+      <article class="prose">
+        <p class="band-eyebrow">Privacy Policy</p>
+        <h1>Your writing stays in your browser</h1>
+        <p>Last updated: December 20, 2026</p>
+
+        <h2>1. Local-only grammar and spelling checks</h2>
+        <p>
+          ClearWrite performs all real-time grammar, spelling, clarity, and style checks locally on your device using Harper compiled to WebAssembly. Text you type is never transmitted to ClearWrite servers—because ClearWrite operates no backend servers.
+        </p>
+
+        <h2>2. Zero analytics or tracking</h2>
+        <p>
+          ClearWrite does not collect usage telemetry, browsing history, keystroke logs, crash dumps, or advertising identifiers.
+        </p>
+
+        <h2>3. Local browser storage</h2>
+        <p>
+          Your preferences (English dialect, disabled domains, personal dictionary words, dismissed lint hashes, and optional AI configuration) are stored exclusively in <code>chrome.storage.local</code> on your device.
+        </p>
+
+        <h2>4. Optional Bring-Your-Own-Key (BYOK) AI</h2>
+        <p>
+          If you explicitly choose to configure an AI provider (OpenAI, Google Gemini, Anthropic, or a custom OpenAI-compatible URL such as local Ollama), ClearWrite sends only the sentence or text selection you choose to rewrite directly from your browser to that provider when you click the AI action. Those requests are governed by your chosen provider's privacy terms.
+        </p>
+
+        <h2>5. Sensitive field exclusions</h2>
+        <p>
+          ClearWrite automatically skips password inputs, credit-card and one-time-code fields, email/search/number inputs, readonly/disabled inputs, and code editors (Monaco, CodeMirror, Ace).
+        </p>
+
+        <h2>6. Open source verification</h2>
+        <p>
+          ClearWrite's complete source code is publicly auditable on
+          <a href="https://github.com/meistro2k/clearwrite">GitHub</a> under the MIT License.
+        </p>
+      </article>
+    </main>
+
+    <footer class="site-footer">
+      <div class="container footer-inner">
+        <span>ClearWrite · MIT License</span>
+        <div class="footer-links">
+          <a href="./">Back to overview</a>
+          <a href="https://github.com/meistro2k/clearwrite">GitHub</a>
+        </div>
+      </div>
+    </footer>
+  </body>
+</html>

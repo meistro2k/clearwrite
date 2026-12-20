@@ -1,0 +1,19 @@
+# Dependencies
+node_modules/
+
+# Build & release artifacts
+dist/
+release/
+*.zip
+SHA256SUMS.txt
+
+# Copied runtime WASM binary (reconstructed automatically from node_modules/harper.js)
+public/harper_wasm_bg.wasm
+
+# OS & editor files
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+*.log
+npm-debug.log*
