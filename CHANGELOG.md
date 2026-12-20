@@ -7,6 +7,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Changed
+- Tightened `manifest.json` `host_permissions` to explicit AI API origins (`api.openai.com`, `generativelanguage.googleapis.com`, `api.anthropic.com`, `localhost`, `127.0.0.1`) and moved broad wildcard access to `optional_host_permissions`, requested per origin from Settings when configuring a custom endpoint.
+- Documented why Anthropic's `anthropic-dangerous-direct-browser-access` header is required for MV3 service-worker BYOK calls in `src/shared/llm.ts`, Settings, and `SECURITY.md`.
+
 ## [1.0.0] - 2026-12-20
 
 ### Added
