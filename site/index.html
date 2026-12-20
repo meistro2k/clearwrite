@@ -3,21 +3,16 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>ClearWrite — Local-first grammar checker for Chrome</title>
+    <title>ClearWrite - Grammar checker extension for Chrome</title>
     <meta
       name="description"
-      content="A fast, minimal, open-source Chrome extension for inline grammar and spelling checks powered locally by Harper WebAssembly, with optional BYOK AI rewrites."
-    />
-    <meta property="og:title" content="ClearWrite — Local-first grammar checker for Chrome" />
-    <meta
-      property="og:description"
-      content="Inline spelling and grammar checks running offline in Harper WASM. Zero telemetry, zero host-DOM mutation, MIT licensed."
+      content="ClearWrite is a free, open-source Chrome extension that checks spelling and grammar locally in your browser. Download, load it into Chrome, and start typing."
     />
     <link rel="icon" type="image/png" href="favicon.png" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
-      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Newsreader:ital,opsz,wght@0,6..72,400..600;1,6..72,400..500&display=swap"
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap"
       rel="stylesheet"
     />
     <link rel="stylesheet" href="styles.css" />
@@ -25,14 +20,11 @@
   <body>
     <header class="site-header">
       <div class="container header-inner">
-        <a class="wordmark" href="./">
-          <img class="wordmark-icon" src="favicon.png" alt="" width="24" height="24" />
-          <span>ClearWrite</span>
-        </a>
+        <a class="wordmark" href="./">ClearWrite</a>
         <nav class="nav-links" aria-label="Primary">
-          <a href="#interface">Interface</a>
-          <a href="#architecture">How it works</a>
           <a href="#install">Install</a>
+          <a href="#setup">Setup</a>
+          <a href="#screenshots">Screenshots</a>
           <a href="privacy.html">Privacy</a>
           <a href="https://github.com/meistro2k/clearwrite">GitHub</a>
         </nav>
@@ -40,178 +32,180 @@
     </header>
 
     <main>
-      <section class="hero">
+      <section class="intro">
         <div class="container">
-          <h1>Quiet grammar checking that <em>stays on your machine</em>.</h1>
-          <p class="hero-lead">
-            ClearWrite is an open-source Chrome extension powered by Harper WebAssembly.
-            It underlines spelling, grammar, and clarity issues inside your browser in under 10 ms—without sending keystrokes to a server or mutating webpage HTML.
+          <h1>ClearWrite</h1>
+          <p class="intro-copy">
+            A lightweight Chrome extension for checking spelling and grammar while you type.
+            Everything runs locally inside your browser using Harper, with no account required and no data sent anywhere by default.
+            I built this as a personal alternative to heavier grammar extensions and put it on GitHub for anyone to install or fork.
           </p>
-          <div class="hero-actions">
+          <div class="actions">
             <a
               id="download-latest-btn"
               class="btn btn-primary"
               href="https://github.com/meistro2k/clearwrite/releases/latest"
             >
-              Download latest release (.zip)
+              Download zip
             </a>
             <a class="btn" href="https://github.com/meistro2k/clearwrite">
-              Browse source on GitHub
+              View source on GitHub
             </a>
           </div>
-          <p class="hero-meta">
-            <span id="latest-version-label">v1.0.0</span> · MIT License · Chrome Manifest V3 · Works in Chrome, Brave, Arc &amp; Edge
+          <p class="meta-line">
+            <span id="latest-version-label">v1.0.0</span> · MIT License · Chrome, Brave, Arc, Edge
           </p>
         </div>
       </section>
 
-      <section class="specimen-section" aria-label="Interactive demo">
+      <section class="demo-section" aria-label="Sample preview">
         <div class="container">
-          <div class="specimen-frame">
-            <div class="specimen-bar">
-              <div class="specimen-bar-left">
-                <span>interactive preview</span>
-                <span>·</span>
-                <span id="specimen-status" class="specimen-status">5 issues · Hover to fix</span>
-              </div>
-              <button id="specimen-reset" class="specimen-reset" type="button">Reset text</button>
+          <div class="demo-box">
+            <div class="demo-bar">
+              <span id="specimen-status">5 issues</span>
+              <button id="specimen-reset" class="demo-reset" type="button">Reset</button>
             </div>
 
-            <div id="specimen-canvas" class="specimen-canvas"></div>
+            <div id="specimen-canvas" class="demo-canvas"></div>
 
-            <div class="specimen-legend">
+            <div class="demo-legend">
               <span class="legend-item">
                 <span class="swatch" style="background: var(--red);"></span>
-                Correctness (spelling, grammar, agreement)
+                Spelling and grammar
               </span>
               <span class="legend-item">
                 <span class="swatch" style="background: var(--blue);"></span>
-                Clarity (repetition, redundancy)
+                Clarity and repetition
               </span>
               <span class="legend-item">
                 <span class="swatch" style="background: var(--purple);"></span>
-                Style &amp; punctuation
+                Style and punctuation
               </span>
             </div>
           </div>
         </div>
       </section>
 
-      <section id="interface" class="band">
+      <section id="install" class="section">
         <div class="container">
-          <p class="band-eyebrow">01 · Interface</p>
-          <h2>Only what you need when you hover</h2>
-          <p class="band-intro">
-            No floating nagging badges, no upsell banners, and no AI buttons cluttering the screen unless you explicitly configure a Bring-Your-Own-Key provider.
+          <h2>Install</h2>
+          <p>
+            ClearWrite is distributed directly from GitHub Releases rather than the Chrome Web Store. It takes about a minute to load.
           </p>
 
-          <div class="plates">
-            <figure class="plate">
-              <img
-                src="assets/inline-hover.png"
-                alt="ClearWrite inline red underlines and compact hover card showing replacement buttons"
-              />
-              <figcaption>
-                Shadow DOM inline underlines and compact hover card: click a suggestion, dismiss, or add to your personal dictionary without losing caret focus or native Ctrl+Z undo.
-              </figcaption>
-            </figure>
+          <ol class="steps-list">
+            <li>
+              Download <strong><code>clearwrite-vX.Y.Z-chrome.zip</code></strong> from the
+              <a href="https://github.com/meistro2k/clearwrite/releases/latest">Releases page</a>.
+            </li>
+            <li>Unzip the downloaded file to a folder you will keep (Chrome reads from this folder directly).</li>
+            <li>Open <code>chrome://extensions</code> in your browser.</li>
+            <li>Turn on <strong>Developer mode</strong> in the top-right corner.</li>
+            <li>Click <strong>Load unpacked</strong> and select the unzipped folder.</li>
+            <li>Refresh any tabs that were already open so the extension activates on them.</li>
+          </ol>
 
-            <figure class="plate">
-              <img
-                src="assets/popup.png"
-                alt="ClearWrite toolbar popup showing per-site toggle and issue counts"
-              />
-              <figcaption>
-                Toolbar popup with one-click per-domain toggle, live issue counters, and dialect status.
-              </figcaption>
-            </figure>
-          </div>
-
-          <figure class="plate plate-wide">
-            <img
-              src="assets/options.png"
-              alt="ClearWrite settings page with dialect selector, spellcheck suppression, and optional BYOK AI configuration"
-            />
-            <figcaption>
-              Settings page for English dialect (American, British, Australian, Canadian, Indian), reversible native spellcheck suppression, personal dictionary, and optional BYOK AI rewrites (OpenAI, Gemini, Anthropic, or local Ollama).
-            </figcaption>
-          </figure>
-        </div>
-      </section>
-
-      <section id="architecture" class="band">
-        <div class="container">
-          <p class="band-eyebrow">02 · Engineering</p>
-          <h2>Built not to fight modern web editors</h2>
-          <p class="band-intro">
-            Most browser writing extensions break rich-text state or fail on strict Content-Security-Policy pages. ClearWrite avoids both by design.
-          </p>
-
-          <div class="spec-list">
-            <div class="spec-item">
-              <h3>Single shared Harper WASM worker</h3>
-              <p>
-                Harper runs once inside the Manifest V3 background service worker instead of once per tab. That keeps memory low and works cleanly on strict-CSP sites like GitHub, Gmail, Reddit, LinkedIn, and X.
-              </p>
-            </div>
-
-            <div class="spec-item">
-              <h3>Zero host-DOM mutation</h3>
-              <p>
-                ClearWrite never inserts <code>&lt;span&gt;</code> tags into page editors. Coordinates are computed via a single-pass mirror element for textareas/inputs and <code>Range.getClientRects()</code> for <code>contenteditable</code>, then painted in Shadow DOM.
-              </p>
-            </div>
-
-            <div class="spec-item">
-              <h3>Sensitive &amp; code fields skipped automatically</h3>
-              <p>
-                Password inputs, credit-card and OTP fields (<code>autocomplete="cc-*"</code>), search/email inputs, and code editors (Monaco, CodeMirror, Ace, <code>&lt;pre&gt;</code>/<code>&lt;code&gt;</code>) are excluded automatically.
-              </p>
-            </div>
-
-            <div class="spec-item">
-              <h3>Optional BYOK rewrites, hidden by default</h3>
-              <p>
-                If you add an OpenAI, Gemini, Anthropic, or Ollama endpoint in Settings, an on-demand tone rewriter unlocks in hover cards and text selections. Leave it disabled and zero network requests are ever made.
-              </p>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      <section id="install" class="band">
-        <div class="container">
-          <p class="band-eyebrow">03 · Installation</p>
-          <h2>Install from a verified release or build locally</h2>
-
-          <div class="install-grid">
-            <div>
-              <ol class="steps-list">
-                <li>
-                  Download <strong><code>clearwrite-vX.Y.Z-chrome.zip</code></strong> from
-                  <a href="https://github.com/meistro2k/clearwrite/releases/latest">GitHub Releases</a>
-                  and unzip it.
-                </li>
-                <li>
-                  Open <code>chrome://extensions</code> in Chrome, Brave, Arc, or Edge and enable
-                  <strong>Developer mode</strong>.
-                </li>
-                <li>
-                  Click <strong>Load unpacked</strong> and select the extracted folder.
-                </li>
-                <li>
-                  Refresh any already-open tab and start typing.
-                </li>
-              </ol>
-            </div>
-
-            <pre class="code-block"><span class="comment"># Or build from source (Node 22+)</span>
+          <h3>Build from source instead</h3>
+          <p>If you prefer not to download a prebuilt zip (requires Node.js 22 or newer):</p>
+          <pre class="code-block"><span class="comment"># Clone, test, and build into dist/</span>
 git clone https://github.com/meistro2k/clearwrite.git
 cd clearwrite
 npm install
 npm test
 npm run build
-<span class="comment"># Load the generated dist/ folder in chrome://extensions</span></pre>
+<span class="comment"># Select the dist/ folder using "Load unpacked" in chrome://extensions</span></pre>
+        </div>
+      </section>
+
+      <section id="setup" class="section">
+        <div class="container">
+          <h2>Setup and day-to-day use</h2>
+          <p>
+            After loading ClearWrite, it starts checking regular text inputs, textareas, and rich-text editors (Gmail, GitHub comments, Reddit, LinkedIn, X) automatically.
+          </p>
+
+          <ul class="plain-list">
+            <li>
+              <strong>Pin the toolbar icon.</strong> Click Chrome's puzzle-piece icon and pin ClearWrite to see the issue count for the current field and switch it off per site.
+            </li>
+            <li>
+              <strong>Hover to fix.</strong> Move your cursor over an underlined word to pick a replacement, click <strong>Dismiss</strong> to ignore it, or click <strong>+ Dictionary</strong> for names and jargon. Standard undo (<code>Ctrl+Z</code> / <code>Cmd+Z</code>) still works.
+            </li>
+            <li>
+              <strong>Pick your English dialect.</strong> Open the ClearWrite popup and click <strong>Open Settings</strong> to switch between American, British, Australian, Canadian, and Indian English.
+            </li>
+            <li>
+              <strong>Turn off sites you do not want checked.</strong> Use the toggle in the toolbar popup to disable ClearWrite on the current domain. Password inputs, credit card fields, search bars, and code editors are skipped automatically.
+            </li>
+            <li>
+              <strong>Optional AI rewrites.</strong> By default, AI features are off and hidden from the hover card. If you want sentence rewrites, open Settings and add your own API key for OpenAI, Gemini, Anthropic, or a local Ollama server.
+            </li>
+          </ul>
+        </div>
+      </section>
+
+      <section id="screenshots" class="section">
+        <div class="container">
+          <h2>Screenshots</h2>
+          <p>What the extension looks like in use.</p>
+
+          <div class="shots-row">
+            <figure class="shot">
+              <img
+                src="assets/inline-hover.png"
+                alt="ClearWrite inline underlines and compact hover menu"
+              />
+              <figcaption>
+                Hover menu with replacement buttons, Dismiss, and + Dictionary.
+              </figcaption>
+            </figure>
+
+            <figure class="shot">
+              <img
+                src="assets/popup.png"
+                alt="ClearWrite toolbar popup showing site toggle and issue counts"
+              />
+              <figcaption>
+                Toolbar popup with per-site toggle and issue counts.
+              </figcaption>
+            </figure>
+          </div>
+
+          <figure class="shot shot-wide">
+            <img
+              src="assets/options.png"
+              alt="ClearWrite settings page with dialect, spellcheck, and optional API key fields"
+            />
+            <figcaption>
+              Settings page for English dialect, native spellcheck toggle, personal dictionary, and optional API key configuration.
+            </figcaption>
+          </figure>
+        </div>
+      </section>
+
+      <section class="section">
+        <div class="container">
+          <h2>Notes</h2>
+
+          <div class="qa-item">
+            <h3>Does it work on Google Docs or Notion?</h3>
+            <p>
+              Not right now. It supports standard HTML inputs, textareas, and common <code>contenteditable</code> editors like Gmail, GitHub, Reddit, LinkedIn, and X.
+            </p>
+          </div>
+
+          <div class="qa-item">
+            <h3>Nothing shows up after installing</h3>
+            <p>
+              Refresh the webpage tab you are testing on. Chrome does not inject extensions into tabs opened before installation, or onto <code>chrome://</code> pages.
+            </p>
+          </div>
+
+          <div class="qa-item">
+            <h3>Updating to a newer version</h3>
+            <p>
+              Download the new zip from Releases, replace the files in your extension folder, then press the reload button on ClearWrite inside <code>chrome://extensions</code>.
+            </p>
           </div>
         </div>
       </section>
@@ -219,12 +213,12 @@ npm run build
 
     <footer class="site-footer">
       <div class="container footer-inner">
-        <span>ClearWrite · Open-source MIT license · Powered locally by Harper WASM</span>
+        <span>ClearWrite · MIT License</span>
         <div class="footer-links">
-          <a href="https://github.com/meistro2k/clearwrite">Repository</a>
+          <a href="https://github.com/meistro2k/clearwrite">GitHub</a>
           <a href="https://github.com/meistro2k/clearwrite/releases">Releases</a>
           <a href="https://github.com/meistro2k/clearwrite/blob/main/CHANGELOG.md">Changelog</a>
-          <a href="privacy.html">Privacy Policy</a>
+          <a href="privacy.html">Privacy</a>
         </div>
       </div>
     </footer>

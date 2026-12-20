@@ -1,7 +1,7 @@
 (() => {
   const INITIAL_HTML = [
-    `<p>I <span class="demo-issue" data-id="1" data-cat="correctness" data-sugs='["have"]' data-spelling="false">has</span> <span class="demo-issue" data-id="2" data-cat="correctness" data-sugs='["a"]' data-spelling="false">an</span> <span class="demo-issue" data-id="3" data-cat="correctness" data-sugs='["misspelled","dispelled","miscalled"]' data-spelling="true">mispelled</span> word in this pull request note. Try hovering any underline to see how quiet ClearWrite stays.</p>`,
-    `<p>We should also cut <span class="demo-issue" data-id="4" data-cat="clarity" data-sugs='["very"]' data-spelling="false">very very</span> repetitive phrasing before sharing the draft with <span class="demo-issue" data-id="5" data-cat="correctness" data-sugs='["the"]' data-spelling="false">teh</span> team.</p>`
+    `<p>I <span class="demo-issue" data-id="1" data-cat="correctness" data-sugs='["have"]' data-spelling="false">has</span> <span class="demo-issue" data-id="2" data-cat="correctness" data-sugs='["a"]' data-spelling="false">an</span> <span class="demo-issue" data-id="3" data-cat="correctness" data-sugs='["misspelled","dispelled","miscalled"]' data-spelling="true">mispelled</span> word in this comment. Hover an underline to replace it or dismiss it.</p>`,
+    `<p>Try to avoid <span class="demo-issue" data-id="4" data-cat="clarity" data-sugs='["very"]' data-spelling="false">very very</span> repetitive words before sending the note to <span class="demo-issue" data-id="5" data-cat="correctness" data-sugs='["the"]' data-spelling="false">teh</span> team.</p>`
   ].join('');
 
   const canvas = document.getElementById('specimen-canvas');
@@ -17,8 +17,8 @@
     const remaining = canvas.querySelectorAll('.demo-issue').length;
     statusEl.textContent =
       remaining === 0
-        ? '0 issues remaining · Clean draft'
-        : `${remaining} ${remaining === 1 ? 'issue' : 'issues'} · Hover to fix`;
+        ? 'No issues left'
+        : `${remaining} ${remaining === 1 ? 'issue' : 'issues'}`;
   }
 
   function removePopover() {
@@ -142,7 +142,7 @@
 
   resetDemo();
 
-  // Populate latest release tag & direct ZIP download URL from GitHub Releases API
+  // Fill in the latest GitHub release tag and direct zip link if published
   const dlBtn = document.getElementById('download-latest-btn');
   const versionTag = document.getElementById('latest-version-label');
   if (dlBtn && versionTag) {
@@ -162,7 +162,7 @@
         }
       })
       .catch(() => {
-        // Keep static link to /releases/latest on network/rate-limit failure
+        // Leave default link to GitHub Releases
       });
   }
 })();
