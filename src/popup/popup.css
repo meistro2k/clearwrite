@@ -10,8 +10,8 @@
 body {
   margin: 0;
   width: 340px;
-  background: #F8FAFC;
-  color: #0F172A;
+  background: #FAFAFA;
+  color: #111111;
 }
 
 .popup-shell {
@@ -25,7 +25,7 @@ body {
   justify-content: space-between;
   padding: 14px 16px;
   background: #FFFFFF;
-  border-bottom: 1px solid #E2E8F0;
+  border-bottom: 1px solid #E5E5E5;
 }
 
 .brand {
@@ -37,26 +37,27 @@ body {
 .brand-mark {
   width: 30px;
   height: 30px;
-  border-radius: 8px;
-  background: linear-gradient(135deg, #0F9D7A, #0B6E5C);
+  border-radius: 7px;
+  background: #111111;
   color: #FFFFFF;
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  font-weight: 800;
-  font-size: 16px;
+  font-weight: 700;
+  font-size: 15px;
 }
 
 .brand-title {
   font-size: 15px;
-  font-weight: 700;
+  font-weight: 650;
   letter-spacing: -0.02em;
   margin: 0;
+  color: #111111;
 }
 
 .brand-sub {
   font-size: 11px;
-  color: #64748B;
+  color: #6E6E6E;
   margin: 1px 0 0;
 }
 
@@ -75,11 +76,11 @@ body {
 }
 
 .switch-track {
-  width: 40px;
+  width: 38px;
   height: 22px;
   border-radius: 999px;
-  background: #CBD5E1;
-  transition: background 150ms ease;
+  background: #D4D4D4;
+  transition: background 140ms ease;
   position: relative;
 }
 
@@ -92,29 +93,29 @@ body {
   height: 18px;
   border-radius: 999px;
   background: #FFFFFF;
-  box-shadow: 0 1px 3px rgba(15, 23, 42, 0.25);
-  transition: transform 150ms ease;
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.22);
+  transition: transform 140ms ease;
 }
 
 .switch input:checked + .switch-track {
-  background: #0F9D7A;
+  background: #111111;
 }
 
 .switch input:checked + .switch-track::after {
-  transform: translateX(18px);
+  transform: translateX(16px);
 }
 
 .popup-body {
   padding: 14px 16px;
   display: flex;
   flex-direction: column;
-  gap: 12px;
+  gap: 10px;
 }
 
 .card {
   background: #FFFFFF;
-  border: 1px solid #E2E8F0;
-  border-radius: 10px;
+  border: 1px solid #E5E5E5;
+  border-radius: 8px;
   padding: 12px;
 }
 
@@ -126,18 +127,18 @@ body {
 }
 
 .domain-label {
-  font-size: 11px;
+  font-size: 10.5px;
   font-weight: 600;
   text-transform: uppercase;
   letter-spacing: 0.04em;
-  color: #64748B;
+  color: #6E6E6E;
   margin: 0 0 3px;
 }
 
 .domain-name {
   font-size: 13.5px;
-  font-weight: 650;
-  color: #0F172A;
+  font-weight: 600;
+  color: #111111;
   margin: 0;
   word-break: break-all;
 }
@@ -150,40 +151,38 @@ body {
 }
 
 .stat-pill {
-  border-radius: 8px;
+  border-radius: 6px;
   padding: 8px 6px;
   text-align: center;
-  border: 1px solid transparent;
+  background: #F6F6F6;
+  border: 1px solid #E5E5E5;
+  color: #111111;
 }
 
 .stat-pill.red {
-  background: #FFF1F2;
-  border-color: #FECDD3;
-  color: #BE123C;
+  border-bottom: 2.5px solid #C92A2A;
 }
 
 .stat-pill.blue {
-  background: #EFF6FF;
-  border-color: #BFDBFE;
-  color: #1D4ED8;
+  border-bottom: 2.5px solid #1D4ED8;
 }
 
 .stat-pill.purple {
-  background: #F5F3FF;
-  border-color: #DDD6FE;
-  color: #6D28D9;
+  border-bottom: 2.5px solid #6D28D9;
 }
 
 .stat-num {
   font-size: 18px;
-  font-weight: 750;
+  font-weight: 700;
   line-height: 1.1;
+  color: #111111;
 }
 
 .stat-caption {
   font-size: 10.5px;
-  font-weight: 600;
-  margin-top: 2px;
+  font-weight: 500;
+  color: #4A4A4A;
+  margin-top: 3px;
 }
 
 .status-pills {
@@ -194,54 +193,56 @@ body {
 
 .chip {
   font-size: 11px;
-  font-weight: 600;
+  font-weight: 500;
   padding: 4px 8px;
   border-radius: 999px;
-  background: #ECFDF5;
-  color: #065F46;
-  border: 1px solid #A7F3D0;
+  background: #FFFFFF;
+  color: #111111;
+  border: 1px solid #C8C8C8;
 }
 
 .chip.muted {
-  background: #F1F5F9;
-  color: #475569;
-  border-color: #E2E8F0;
+  background: #F6F6F6;
+  color: #6E6E6E;
+  border-color: #E5E5E5;
 }
 
 .chip.ai {
-  background: #F5F3FF;
-  color: #6D28D9;
-  border-color: #DDD6FE;
+  background: #111111;
+  color: #FFFFFF;
+  border-color: #111111;
 }
 
 .popup-footer {
-  padding: 10px 16px 14px;
+  padding: 4px 16px 14px;
   display: flex;
   gap: 8px;
 }
 
 .btn {
   flex: 1;
-  border: 1px solid #CBD5E1;
+  border: 1px solid #C8C8C8;
   background: #FFFFFF;
-  color: #0F172A;
+  color: #111111;
   font-size: 12.5px;
-  font-weight: 600;
+  font-weight: 550;
   padding: 8px 12px;
-  border-radius: 8px;
+  border-radius: 6px;
   cursor: pointer;
 }
 
 .btn:hover {
-  background: #F1F5F9;
+  background: #F6F6F6;
+  border-color: #111111;
 }
 
 .btn-primary {
-  background: #0F9D7A;
-  border-color: #0F9D7A;
+  background: #111111;
+  border-color: #111111;
   color: #FFFFFF;
 }
 
 .btn-primary:hover {
-  background: #0B7F63;
+  background: #2B2B2B;
+  border-color: #2B2B2B;
 }

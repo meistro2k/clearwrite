@@ -150,46 +150,47 @@ export const OVERLAY_CSS = `
 }
 
 .cw-sug-btn {
-  border: 1px solid #CBD5E1;
+  border: 1px solid #C8C8C8;
   background: #FFFFFF;
-  color: #0F172A;
+  color: #111111;
   font-size: 12.5px;
-  font-weight: 600;
-  padding: 5px 10px;
-  border-radius: 7px;
+  font-weight: 500;
+  padding: 4px 10px;
+  border-radius: 5px;
   cursor: pointer;
-  transition: all 100ms ease;
+  transition: background-color 100ms ease, border-color 100ms ease;
   max-width: 100%;
   text-align: left;
   word-break: break-word;
 }
 
 .cw-sug-btn:hover {
-  border-color: #0F9D7A;
-  background: #ECFDF5;
-  color: #065F46;
+  border-color: #111111;
+  background: #F6F6F6;
+  color: #111111;
 }
 
 .cw-sug-btn.is-primary {
-  background: #0F9D7A;
-  border-color: #0F9D7A;
+  background: #111111;
+  border-color: #111111;
   color: #FFFFFF;
 }
 
 .cw-sug-btn.is-primary:hover {
-  background: #0B7F63;
-  border-color: #0B7F63;
+  background: #2B2B2B;
+  border-color: #2B2B2B;
   color: #FFFFFF;
 }
 
 .cw-sug-btn.is-remove {
-  border-color: #FECDD3;
-  background: #FFF1F2;
-  color: #BE123C;
+  border-color: #C8C8C8;
+  background: #F6F6F6;
+  color: #111111;
 }
 
 .cw-sug-btn.is-remove:hover {
-  background: #FFE4E6;
+  border-color: #111111;
+  background: #EAEAEA;
 }
 
 .cw-card-footer {
@@ -197,25 +198,25 @@ export const OVERLAY_CSS = `
   align-items: center;
   justify-content: space-between;
   gap: 8px;
-  padding: 6px 8px;
-  border-top: 1px solid #F1F5F9;
-  background: #FAFAF9;
+  padding: 5px 8px;
+  border-top: 1px solid #E5E5E5;
+  background: #F6F6F6;
 }
 
 .cw-footer-left {
   display: flex;
   align-items: center;
-  gap: 2px;
+  gap: 4px;
 }
 
 .cw-ghost-btn {
   border: none;
   background: transparent;
-  color: #64748B;
+  color: #4A4A4A;
   font-size: 11px;
-  font-weight: 550;
-  padding: 4px 6px;
-  border-radius: 5px;
+  font-weight: 500;
+  padding: 3px 6px;
+  border-radius: 4px;
   cursor: pointer;
   display: inline-flex;
   align-items: center;
@@ -223,18 +224,18 @@ export const OVERLAY_CSS = `
 }
 
 .cw-ghost-btn:hover {
-  background: #E2E8F0;
-  color: #0F172A;
+  background: #E5E5E5;
+  color: #111111;
 }
 
 .cw-ai-trigger {
-  border: 1px solid #DDD6FE;
-  background: #F5F3FF;
-  color: #6D28D9;
+  border: 1px solid #C8C8C8;
+  background: #FFFFFF;
+  color: #111111;
   font-size: 11px;
-  font-weight: 600;
-  padding: 4px 7px;
-  border-radius: 6px;
+  font-weight: 500;
+  padding: 3px 7px;
+  border-radius: 4px;
   cursor: pointer;
   display: inline-flex;
   align-items: center;
@@ -242,14 +243,15 @@ export const OVERLAY_CSS = `
 }
 
 .cw-ai-trigger:hover {
-  background: #EDE9FE;
-  border-color: #A78BFA;
+  background: #111111;
+  border-color: #111111;
+  color: #FFFFFF;
 }
 
 .cw-ai-panel {
   padding: 10px 12px 12px;
-  border-top: 1px solid #EDE9FE;
-  background: #FAF5FF;
+  border-top: 1px solid #E5E5E5;
+  background: #FAFAFA;
 }
 
 .cw-tone-row {
@@ -260,11 +262,11 @@ export const OVERLAY_CSS = `
 }
 
 .cw-tone-chip {
-  border: 1px solid #DDD6FE;
+  border: 1px solid #C8C8C8;
   background: #FFFFFF;
-  color: #5B21B6;
+  color: #111111;
   font-size: 11px;
-  font-weight: 600;
+  font-weight: 500;
   padding: 4px 8px;
   border-radius: 999px;
   cursor: pointer;
@@ -272,35 +274,35 @@ export const OVERLAY_CSS = `
 
 .cw-tone-chip:hover,
 .cw-tone-chip.is-selected {
-  background: #7C3AED;
-  border-color: #7C3AED;
+  background: #111111;
+  border-color: #111111;
   color: #FFFFFF;
 }
 
 .cw-ai-result {
   background: #FFFFFF;
-  border: 1px solid #DDD6FE;
-  border-radius: 8px;
+  border: 1px solid #C8C8C8;
+  border-radius: 6px;
   padding: 9px 10px;
   font-size: 12.5px;
   line-height: 1.45;
-  color: #1E293B;
+  color: #111111;
   margin-bottom: 8px;
   white-space: pre-wrap;
 }
 
 .cw-ai-note {
   font-size: 11px;
-  color: #64748B;
+  color: #6E6E6E;
   margin: 0 0 8px;
 }
 
 .cw-ai-error {
   font-size: 12px;
-  color: #B91C1C;
-  background: #FEF2F2;
-  border: 1px solid #FECACA;
-  border-radius: 8px;
+  color: #111111;
+  background: #F6F6F6;
+  border: 1px solid #111111;
+  border-radius: 6px;
   padding: 8px 10px;
   margin-bottom: 6px;
 }
@@ -320,19 +322,19 @@ export const OVERLAY_CSS = `
   gap: 5px;
   padding: 5px 10px;
   border-radius: 999px;
-  border: 1px solid #C4B5FD;
+  border: 1px solid #C8C8C8;
   background: #FFFFFF;
-  color: #6D28D9;
+  color: #111111;
   font-size: 12px;
-  font-weight: 650;
+  font-weight: 500;
   cursor: pointer;
-  box-shadow: 0 6px 18px rgba(15, 23, 42, 0.14);
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.12);
   animation: cw-pop-in 100ms ease-out;
 }
 
 .cw-selection-pill:hover {
-  background: #7C3AED;
-  border-color: #7C3AED;
+  background: #111111;
+  border-color: #111111;
   color: #FFFFFF;
 }
 `;
