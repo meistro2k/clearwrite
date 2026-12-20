@@ -13,6 +13,7 @@ import {
 
 import { loadSettings, saveSettings } from '../shared/storage';
 import { testLlmConnection } from '../shared/llm';
+import { requestCustomEndpointPermission } from '../shared/permissions';
 
 function hasChromeRuntime(): boolean {
   return typeof chrome !== 'undefined' && Boolean(chrome.runtime?.sendMessage);
@@ -83,6 +84,14 @@ export const OptionsApp: React.FC = () => {
 
   const handleSaveLlm = async (e: React.FormEvent) => {
     e.preventDefault();
+    setTestBanner(null);
+    if (settings.llm.provider === 'custom') {
+      const perm = await requestCustomEndpointPermission(settings.llm.baseUrl);
+      if (!perm.granted) {
+        setTestBanner({ ok: false, text: perm.error ?? 'Host permission required.' });
+        return;
+      }
+    }
     await persistPatch({ llm: settings.llm }, 'AI provider settings saved');
   };
 
@@ -90,6 +99,13 @@ export const OptionsApp: React.FC = () => {
     setTesting(true);
     setTestBanner(null);
     try {
+      if (settings.llm.provider === 'custom') {
+        const perm = await requestCustomEndpointPermission(settings.llm.baseUrl);
+        if (!perm.granted) {
+          setTestBanner({ ok: false, text: perm.error ?? 'Host permission required.' });
+          return;
+        }
+      }
       const res = await sendMsg<RewriteResult>({
         type: 'TEST_LLM_CONNECTION',
         config: settings.llm,
@@ -304,6 +320,18 @@ export const OptionsApp: React.FC = () => {
               </div>
             )}
 
+            {settings.llm.provider === 'anthropic' && (
+              <div className="form-group full">
+                <p className="field-help">
+                  Requests go directly from this extension&apos;s background service worker to
+                  <code> api.anthropic.com</code> using your own key (stored only in{' '}
+                  <code>chrome.storage.local</code>). Anthropic requires the{' '}
+                  <code>anthropic-dangerous-direct-browser-access</code> header whenever requests
+                  originate from a browser extension rather than a backend server.
+                </p>
+              </div>
+            )}
+
             {settings.llm.provider === 'custom' && (
               <div className="form-group full">
                 <label className="field-label" htmlFor="cw-baseurl">
@@ -321,6 +349,11 @@ export const OptionsApp: React.FC = () => {
                     }))
                   }
                 />
+                <p className="field-help">
+                  <code>localhost</code> and <code>127.0.0.1</code> work automatically. For any
+                  other host, Chrome will prompt for access to only that domain when you save or
+                  test the connection.
+                </p>
               </div>
             )}
           </div>

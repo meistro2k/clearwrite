@@ -167,6 +167,9 @@ async function callAnthropic(
       'Content-Type': 'application/json',
       'x-api-key': apiKey.trim(),
       'anthropic-version': '2023-06-01',
+      // Required by Anthropic when fetch() sends a chrome-extension:// Origin header.
+      // Safe for BYOK extensions: the user supplies their own key (stored only in
+      // chrome.storage.local), never a bundled developer key or webpage-accessible value.
       'anthropic-dangerous-direct-browser-access': 'true',
     },
     body: JSON.stringify({
